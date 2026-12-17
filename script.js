@@ -66,6 +66,48 @@
     });
   }
 
+  /* ---------- Hero Load Sequence ---------- */
+  const heroSection = document.querySelector('.hero');
+  if (heroSection) {
+    if (reducedMotion) {
+      heroSection.classList.add('is-loaded');
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => heroSection.classList.add('is-loaded'));
+      });
+    }
+  }
+
+  /* ---------- Scroll Spy ---------- */
+  const navLinks = siteNav ? Array.from(siteNav.querySelectorAll('a[href^="#"]')) : [];
+  const spySections = Array.from(document.querySelectorAll('main section[id]'));
+
+  const setActiveNav = (sectionId) => {
+    navLinks.forEach((link) => {
+      const match = link.getAttribute('href') === `#${sectionId}`;
+      link.classList.toggle('is-active', match);
+      if (match) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if (navLinks.length && spySections.length && 'IntersectionObserver' in window) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          setActiveNav(entry.target.id);
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    spySections.forEach((section) => spyObserver.observe(section));
+  }
+
   /* ---------- Section Reveal ---------- */
   const revealItems = document.querySelectorAll('[data-reveal]');
 
@@ -207,6 +249,7 @@
 
       try {
         await navigator.clipboard.writeText(email);
+        copyEmailBtn.classList.add('is-copied');
         copyEmailText.textContent = 'Email Tersalin';
         if (copyStatus) copyStatus.textContent = `${email} berhasil disalin.`;
       } catch {
@@ -215,6 +258,7 @@
 
       clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
+        copyEmailBtn.classList.remove('is-copied');
         copyEmailText.textContent = 'Salin Email';
         if (copyStatus) copyStatus.textContent = '';
       }, 2400);

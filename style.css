@@ -192,18 +192,37 @@ h3 {
 }
 
 .nav-list a {
+  position: relative;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--muted);
-  padding-block: 4px;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  padding-block: 6px;
+  transition: color 0.2s var(--ease-out);
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out);
 }
 
 .nav-list a:hover,
-.nav-list a:focus-visible {
+.nav-list a:focus-visible,
+.nav-list a.is-active {
   color: var(--text);
-  border-bottom-color: var(--accent);
+}
+
+.nav-list a:hover::after,
+.nav-list a:focus-visible::after,
+.nav-list a.is-active::after {
+  transform: scaleX(1);
 }
 
 .header-actions {
@@ -213,13 +232,17 @@ h3 {
 }
 
 .icon-btn {
+  position: relative;
   width: 40px;
   height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    transform 0.16s var(--ease-out);
 }
 
 .icon-btn:hover {
@@ -227,13 +250,33 @@ h3 {
   background: var(--surface);
 }
 
-.icon-sun,
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+#themeToggle svg {
+  position: absolute;
+  transition: transform 0.35s var(--ease-out), opacity 0.25s var(--ease-out);
+}
+
+.icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.65);
+}
+
 [data-theme="dark"] .icon-moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.65);
 }
 
 [data-theme="dark"] .icon-sun {
-  display: block;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .menu-btn {
@@ -272,15 +315,38 @@ h3 {
 }
 
 .btn svg {
-  transition: transform 0.22s var(--ease-out);
+  transition: transform 0.22s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 
 .btn:hover svg {
-  transform: translate(2px, -2px);
+  transform: translate(3px, -3px);
 }
 
 .btn:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
+}
+
+#copyEmailBtn:hover .icon-copy,
+#copyEmailBtn:hover .icon-check {
+  transform: translate(0, -1px);
+}
+
+#copyEmailBtn .icon-check {
+  display: none;
+}
+
+#copyEmailBtn.is-copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+#copyEmailBtn.is-copied .icon-copy {
+  display: none;
+}
+
+#copyEmailBtn.is-copied .icon-check {
+  display: block;
 }
 
 .btn-primary {
@@ -440,8 +506,28 @@ h3 {
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 16px 24px;
-  padding-block: 22px;
+  padding: 22px 12px;
+  margin-inline: -12px;
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.cap-group h3,
+.cap-group ul {
+  transition: transform 0.28s var(--ease-out), color 0.22s var(--ease-out);
+}
+
+.cap-group:hover {
+  background: var(--surface);
+}
+
+.cap-group:hover h3 {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.cap-group:hover ul {
+  transform: translateX(4px);
 }
 
 .cap-group h3 {
@@ -560,8 +646,26 @@ html:not(.js-enabled) .filter-btn.is-active {
   transition: transform 0.45s var(--ease-out);
 }
 
+.project-media svg .svg-layer-frame,
+.project-media svg .svg-layer-primary,
+.project-media svg .svg-layer-accent {
+  transition: transform 0.45s var(--ease-out), stroke-opacity 0.3s var(--ease-out), fill-opacity 0.3s var(--ease-out);
+}
+
 .project-card:hover .project-media svg {
-  transform: scale(1.02);
+  transform: scale(1.015);
+}
+
+.project-card:hover .project-media .svg-layer-primary {
+  transform: translateX(6px);
+}
+
+.project-card:hover .project-media .svg-layer-accent {
+  transform: translate(4px, -4px);
+}
+
+.project-card:hover .project-media .svg-layer-frame {
+  stroke-opacity: 0.45;
 }
 
 .project-body {
@@ -612,28 +716,48 @@ html:not(.js-enabled) .filter-btn.is-active {
 }
 
 .project-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   align-self: flex-start;
   font-size: 0.9375rem;
   font-weight: 500;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid var(--border-strong);
-  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--border);
+  transition: color 0.22s var(--ease-out);
+}
+
+.project-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out);
 }
 
 .project-link svg {
-  transition: transform 0.2s var(--ease-out);
+  transition: transform 0.22s var(--ease-out);
 }
 
-.project-link:hover {
+.project-link:hover,
+.project-card:hover .project-link {
   color: var(--accent);
-  border-bottom-color: var(--accent);
 }
 
-.project-link:hover svg {
-  transform: translate(2px, -2px);
+.project-link:hover::after,
+.project-card:hover .project-link::after {
+  transform: scaleX(1);
+}
+
+.project-link:hover svg,
+.project-card:hover .project-link svg {
+  transform: translate(3px, -3px);
 }
 
 .projects-empty {
@@ -657,8 +781,30 @@ html:not(.js-enabled) .filter-btn.is-active {
   grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 12px 32px;
   align-items: baseline;
-  padding-block: 26px;
+  padding: 26px 12px;
+  margin-inline: -12px;
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s var(--ease-out);
+}
+
+.timeline-period,
+.timeline-main,
+.timeline-note {
+  transition: transform 0.28s var(--ease-out), color 0.22s var(--ease-out);
+}
+
+.timeline-row:hover {
+  background: var(--surface);
+}
+
+.timeline-row:hover .timeline-period {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.timeline-row:hover .timeline-main,
+.timeline-row:hover .timeline-note {
+  transform: translateX(4px);
 }
 
 .timeline-period {
@@ -730,14 +876,30 @@ html:not(.js-enabled) .filter-btn.is-active {
   grid-template-columns: 100px 1fr auto;
   align-items: center;
   gap: 16px;
-  padding-block: 20px;
+  padding: 20px 12px;
+  margin-inline: -12px;
   border-bottom: 1px solid var(--border);
-  transition: padding-inline 0.22s var(--ease-out), color 0.22s var(--ease-out);
+  transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
+}
+
+.social-row .social-label,
+.social-row .social-value,
+.social-row svg {
+  transition: transform 0.25s var(--ease-out), color 0.22s var(--ease-out);
 }
 
 .social-row:hover {
-  padding-inline: 8px;
+  background: var(--surface);
   color: var(--accent);
+}
+
+.social-row:hover .social-label,
+.social-row:hover .social-value {
+  transform: translateX(4px);
+}
+
+.social-row:hover svg {
+  transform: translate(3px, -3px);
 }
 
 .social-label {
@@ -771,16 +933,40 @@ html:not(.js-enabled) .filter-btn.is-active {
 .back-top {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  transition: color 0.2s var(--ease-out);
+  transition: color 0.2s var(--ease-out), transform 0.22s var(--ease-out);
 }
 
 .back-top:hover {
-  color: var(--text);
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
 /* ============================================================
-   SECTION REVEAL ANIMATIONS
+   HERO ENTRANCE & SECTION REVEAL ANIMATIONS
    ============================================================ */
+.js-enabled .hero-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+  transition-delay: var(--hero-delay, 0ms);
+}
+
+.js-enabled .hero.is-loaded .hero-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-enabled .portrait-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.75s var(--ease-out) 120ms;
+}
+
+.js-enabled .hero.is-loaded .portrait-frame {
+  clip-path: inset(0 0 0% 0);
+}
+
 .js-enabled [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -824,9 +1010,15 @@ html:not(.js-enabled) .filter-btn.is-active {
     scroll-behavior: auto;
   }
 
-  .js-enabled [data-reveal] {
+  .js-enabled [data-reveal],
+  .js-enabled .hero-enter {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .js-enabled .portrait-frame {
+    clip-path: none;
     transition: none;
   }
 
@@ -870,17 +1062,31 @@ html:not(.js-enabled) .filter-btn.is-active {
   }
 
   .site-nav {
-    display: none;
     position: absolute;
     top: var(--header-h);
     left: 0;
     right: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--border-strong);
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.35s var(--ease-out),
+      opacity 0.25s var(--ease-out),
+      visibility 0s linear 0.35s;
   }
 
   .site-nav.is-open {
-    display: block;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transition:
+      clip-path 0.38s var(--ease-out),
+      opacity 0.25s var(--ease-out),
+      visibility 0s linear 0s;
   }
 
   .nav-list {
@@ -889,11 +1095,35 @@ html:not(.js-enabled) .filter-btn.is-active {
     gap: 0;
   }
 
+  .nav-list li {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+  }
+
+  .site-nav.is-open .nav-list li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .site-nav.is-open .nav-list li:nth-child(1) { transition-delay: 40ms; }
+  .site-nav.is-open .nav-list li:nth-child(2) { transition-delay: 80ms; }
+  .site-nav.is-open .nav-list li:nth-child(3) { transition-delay: 120ms; }
+  .site-nav.is-open .nav-list li:nth-child(4) { transition-delay: 160ms; }
+
   .nav-list a {
     display: block;
     padding: 16px 4%;
     border-bottom: 1px solid var(--border);
     color: var(--text);
+  }
+
+  .nav-list a::after {
+    display: none;
+  }
+
+  .nav-list a.is-active {
+    color: var(--accent);
   }
 
   .nav-list li:last-child a {
