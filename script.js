@@ -1,41 +1,228 @@
-// ============================================================
-// HASIL AKHIR — Portofolio siap deploy
-// File JavaScript = PERILAKU website (yang bisa diklik/berubah).
-// Pola yang diulang: AMBIL elemen → DENGARKAN event → UBAH sesuatu.
-// ============================================================
+(() => {
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const menuToggle = document.getElementById('menuToggle');
+  const siteNav = document.getElementById('siteNav');
+  const filterIndicator = document.getElementById('filterIndicator');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectsGrid = document.getElementById('projectsGrid');
+  const projectCards = document.querySelectorAll('.project-card');
+  const projectsEmpty = document.getElementById('projectsEmpty');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const copyEmailText = document.getElementById('copyEmailText');
+  const copyStatus = document.getElementById('copyStatus');
+  const yearEl = document.getElementById('tahun');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- 1. Menu HP: buka-tutup saat ikon ☰ diklik ----------
-const menuToggle = document.getElementById('menuToggle'); // ambil tombol ☰
-const navLinks = document.getElementById('navLinks');     // ambil daftar menu
+  /* ---------- Theme Toggle ---------- */
+  const syncThemeButton = (theme) => {
+    if (!themeToggle) return;
+    const isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+  };
 
-menuToggle.addEventListener('click', () => {
-  // toggle = tambah class jika belum ada, hapus jika sudah ada.
-  // Tampilannya diatur CSS: .nav-links.aktif { display: flex; }
-  navLinks.classList.toggle('aktif');
-});
+  syncThemeButton(root.dataset.theme || 'light');
 
-// Tutup menu setelah salah satu link diklik
-navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('aktif');
-  });
-});
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      syncThemeButton(next);
+    });
+  }
 
-// ---------- 2. Mode gelap, diingat lewat localStorage ----------
-const themeToggle = document.getElementById('themeToggle');
+  /* ---------- Mobile Menu ---------- */
+  const setMenuOpen = (open) => {
+    if (!menuToggle || !siteNav) return;
+    siteNav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  };
 
-// Saat halaman dibuka: cek pilihan tema yang tersimpan
-if (localStorage.getItem('tema') === 'gelap') {
-  document.body.classList.add('dark');
-  themeToggle.textContent = '☀️';
-}
+  if (menuToggle && siteNav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.contains('is-open');
+      setMenuOpen(!isOpen);
+    });
 
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark');                 // ganti tema
-  const gelap = document.body.classList.contains('dark'); // true / false
-  themeToggle.textContent = gelap ? '☀️' : '🌙';           // ganti ikon
-  localStorage.setItem('tema', gelap ? 'gelap' : 'terang'); // simpan pilihan
-});
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
 
-// ---------- 3. Tahun otomatis di footer ----------
-document.getElementById('tahun').textContent = new Date().getFullYear();
+    document.addEventListener('click', (event) => {
+      if (!siteNav.classList.contains('is-open')) return;
+      if (!siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
+  /* ---------- Section Reveal ---------- */
+  const revealItems = document.querySelectorAll('[data-reveal]');
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    revealItems.forEach((el) => observer.observe(el));
+  }
+
+  /* ---------- Project Filter & Sliding Indicator ---------- */
+  const moveFilterIndicator = (activeBtn, instant = false) => {
+    if (!filterIndicator || !activeBtn) return;
+    if (instant) {
+      filterIndicator.style.transition = 'none';
+    }
+    filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
+    filterIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    if (instant) {
+      void filterIndicator.offsetWidth;
+      filterIndicator.style.transition = '';
+    }
+  };
+
+  if (filterButtons.length && projectCards.length) {
+    let activeFilter = 'all';
+    let exitTimer = null;
+    let cleanupTimer = null;
+
+    const initialActive = document.querySelector('.filter-btn.is-active') || filterButtons[0];
+    moveFilterIndicator(initialActive, true);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const current = document.querySelector('.filter-btn.is-active');
+        if (current) moveFilterIndicator(current, true);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      const current = document.querySelector('.filter-btn.is-active');
+      if (current) moveFilterIndicator(current, true);
+    });
+
+    const applyFilter = (filter) => {
+      const matchingCards = [];
+
+      projectCards.forEach((card) => {
+        card.classList.remove('is-leaving', 'is-entering', 'is-filtering');
+        card.style.removeProperty('--filter-delay');
+
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !match;
+        if (match) {
+          card.classList.add('is-visible');
+          matchingCards.push(card);
+        }
+      });
+
+      if (projectsEmpty) {
+        projectsEmpty.hidden = matchingCards.length > 0;
+      }
+
+      if (reducedMotion || !matchingCards.length) return;
+
+      matchingCards.forEach((card, index) => {
+        card.classList.add('is-filtering', 'is-entering');
+        card.style.setProperty('--filter-delay', `${index * 45}ms`);
+      });
+
+      if (projectsGrid) void projectsGrid.offsetWidth;
+
+      requestAnimationFrame(() => {
+        matchingCards.forEach((card) => card.classList.remove('is-entering'));
+      });
+
+      cleanupTimer = setTimeout(() => {
+        matchingCards.forEach((card) => {
+          card.classList.remove('is-filtering');
+          card.style.removeProperty('--filter-delay');
+        });
+      }, 460 + matchingCards.length * 45);
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter || 'all';
+        if (filter === activeFilter) return;
+        activeFilter = filter;
+
+        filterButtons.forEach((item) => {
+          const active = item === btn;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+
+        moveFilterIndicator(btn);
+        clearTimeout(exitTimer);
+        clearTimeout(cleanupTimer);
+
+        if (reducedMotion) {
+          applyFilter(filter);
+          return;
+        }
+
+        const visibleCards = Array.from(projectCards).filter((card) => !card.hidden);
+        if (!visibleCards.length) {
+          applyFilter(filter);
+          return;
+        }
+
+        visibleCards.forEach((card) => {
+          card.classList.remove('is-entering', 'is-filtering');
+          card.classList.add('is-leaving');
+        });
+
+        exitTimer = setTimeout(() => applyFilter(filter), 140);
+      });
+    });
+  }
+
+  /* ---------- Copy Email ---------- */
+  if (copyEmailBtn && copyEmailText) {
+    let resetTimer = null;
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email || '';
+      if (!email) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailText.textContent = 'Email Tersalin';
+        if (copyStatus) copyStatus.textContent = `${email} berhasil disalin.`;
+      } catch {
+        if (copyStatus) copyStatus.textContent = `Salin secara manual: ${email}`;
+      }
+
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyEmailText.textContent = 'Salin Email';
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2400);
+    });
+  }
+
+  /* ---------- Footer Year ---------- */
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+})();

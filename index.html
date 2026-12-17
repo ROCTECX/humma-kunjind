@@ -1,127 +1,409 @@
 <!DOCTYPE html>
-<!-- ============================================================
-     HASIL AKHIR — Portofolio siap deploy
-     File HTML = KERANGKA website (isi dan strukturnya).
-     ============================================================ -->
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
-  <!-- Agar huruf Indonesia & emoji tampil benar -->
   <meta charset="UTF-8">
-  <!-- WAJIB untuk website responsif: lebar halaman = lebar layar HP -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Teks yang muncul di tab browser -->
-  <title>Nama Kamu | Portofolio</title>
-  <!-- [SESI 2] Font Poppins dari Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Menghubungkan file CSS (gaya tampilan) -->
+  <meta name="description" content="Portofolio Raka Pratama — Front-end developer yang berfokus pada performa web, tipografi terstruktur, dan antarmuka yang bersih.">
+  <meta property="og:title" content="Raka Pratama — Front-End Developer">
+  <meta property="og:description" content="Front-end developer yang berfokus pada performa web, tipografi terstruktur, dan antarmuka yang bersih.">
+  <meta property="og:type" content="website">
+  <title>Raka Pratama — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add('js-enabled');
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Lewati ke konten</a>
 
-  <!-- ===== NAVBAR: logo, menu, tombol tema & menu HP ===== -->
-  <header class="navbar">
-    <a href="#" class="logo">NamaKamu</a>
-    <nav>
-      <!-- href="#tentang" = lompat ke elemen yang punya id="tentang" -->
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
-    </nav>
-    <div class="nav-actions">
-      <!-- Tombol ini baru berfungsi di Sesi 4 (JavaScript) -->
-      <button id="themeToggle" class="icon-btn" aria-label="Ganti tema">🌙</button>
-      <button id="menuToggle" class="icon-btn menu-btn" aria-label="Buka menu">☰</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand">RAKA PRATAMA<span class="accent-mark" aria-hidden="true">.</span></a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#pengalaman">Pengalaman</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="siteNav">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M3 7h18M3 12h18M3 17h18"/>
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===== HERO: kesan pertama pengunjung ===== -->
+  <main id="main-content">
     <section class="hero" id="beranda">
-      <div class="container hero-content">
-        <!-- alt = teks pengganti untuk pembaca layar / jika gambar gagal -->
-        <img src="images/foto.jpg" alt="Foto Nama Kamu" class="hero-foto">
-        <div>
-          <p class="hero-sapa">Halo, saya</p>
-          <!-- h1 hanya dipakai SEKALI per halaman: judul utama -->
-          <h1>Nama Kamu</h1>
-          <p class="hero-peran">Web Developer Pemula</p>
-          <a href="#proyek" class="btn">Lihat Proyek Saya</a>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <h1 class="hero-title">Raka Pratama<span class="accent-mark" aria-hidden="true">.</span></h1>
+          <p class="hero-role">Front-End Developer &amp; UI Builder</p>
+          <p class="hero-lead">
+            Merancang dan membangun antarmuka web yang ringan, responsif, dan presisi secara tipografi.
+          </p>
+          <div class="hero-actions">
+            <a href="#proyek" class="btn btn-primary">
+              <span>Lihat Proyek</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+            <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+          </div>
+          <dl class="hero-meta">
+            <div>
+              <dt>Domisili</dt>
+              <dd>Jakarta, Indonesia</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Terbuka untuk kolaborasi</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-portrait" data-reveal style="--delay: 90ms;">
+          <div class="portrait-frame">
+            <img src="images/foto.jpg" alt="Foto profil Raka Pratama" width="480" height="600" loading="eager">
+          </div>
+          <figcaption class="portrait-caption">Arsip Profil — 2026</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Tentang</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio" data-reveal>
+            <p class="lead-paragraph">
+              Saya membangun produk web dengan prioritas pada struktur kode yang bersih, kecepatan muat, dan kejelasan hierarki visual.
+            </p>
+            <p>
+              Setiap proyek dimulai dari HTML semantik dan tata letak CSS yang terukur, lalu dilengkapi JavaScript seperlunya agar antarmuka tetap responsif di berbagai ukuran layar.
+            </p>
+          </div>
+
+          <div class="capabilities" data-reveal style="--delay: 80ms;">
+            <div class="cap-group">
+              <h3>Front-End</h3>
+              <ul>
+                <li>HTML5 Semantik &amp; Aksesibilitas</li>
+                <li>CSS Grid, Flexbox &amp; Layout Responsif</li>
+                <li>JavaScript Modern (ES6+)</li>
+              </ul>
+            </div>
+            <div class="cap-group">
+              <h3>UI &amp; Sistem Desain</h3>
+              <ul>
+                <li>Hierarki Tipografi &amp; Skala Grid</li>
+                <li>Design Token &amp; Dukungan Multi-Tema</li>
+                <li>Wireframing &amp; Prototipe Antarmuka</li>
+              </ul>
+            </div>
+            <div class="cap-group">
+              <h3>Alat &amp; Alur Kerja</h3>
+              <ul>
+                <li>Git &amp; Kolaborasi GitHub</li>
+                <li>Deployment Statis (GitHub Pages &amp; Netlify)</li>
+                <li>Optimasi Performa &amp; Audit Semantik</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== TENTANG SAYA + KEAHLIAN ===== -->
-    <section id="tentang">
+    <section class="section" id="proyek">
       <div class="container">
-        <h2>Tentang Saya</h2>
-        <p>Saya mahasiswa/pekerja yang sedang belajar membuat website. Saya senang membuat tampilan yang rapi dan mudah dipakai.</p>
-        <h3>Keahlian</h3>
-        <ul class="skills">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Git &amp; GitHub</li>
-          <li>Desain UI</li>
-        </ul>
-      </div>
-    </section>
+        <div class="section-head section-head--row" data-reveal>
+          <h2>Proyek Pilihan</h2>
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter kategori proyek">
+            <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">UI/UX</button>
+          </div>
+        </div>
 
-    <!-- ===== PROYEK: satu <article> = satu kartu ===== -->
-    <section id="proyek">
-      <div class="container">
-        <h2>Proyek</h2>
-        <div class="project-grid">
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek1/600/400" alt="Tampilan proyek 1">
-            <div class="card-body">
-              <h3>Website Toko Kue</h3>
-              <p>Landing page untuk UMKM kue rumahan.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card project-card--featured" data-category="web" data-reveal>
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="400" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="32" y="32" width="576" height="336" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                <line x1="32" y1="88" x2="608" y2="88" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                <rect x="56" y="120" width="240" height="28" fill="currentColor" fill-opacity="0.85"/>
+                <rect x="56" y="164" width="180" height="12" fill="currentColor" fill-opacity="0.35"/>
+                <rect x="56" y="188" width="210" height="12" fill="currentColor" fill-opacity="0.2"/>
+                <rect x="56" y="232" width="124" height="36" fill="var(--accent)"/>
+                <rect x="344" y="120" width="240" height="216" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+                <line x1="344" y1="120" x2="584" y2="336" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5"/>
+                <line x1="584" y1="120" x2="344" y2="336" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>2026</span>
+                <span>Web Development</span>
+              </div>
+              <h3>Katalog &amp; Profil Kafe — Ruang Seduh</h3>
+              <p>Situs profil dan katalog menu digital dengan navigasi ringkas untuk perangkat seluler, daftar produk terfilter, dan alur pemesanan langsung.</p>
+              <ul class="tech-list">
+                <li>HTML5</li>
+                <li>CSS Grid</li>
+                <li>JavaScript</li>
+              </ul>
+              <a href="#" class="project-link">
+                <span>Lihat Proyek</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
             </div>
           </article>
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek2/600/400" alt="Tampilan proyek 2">
-            <div class="card-body">
-              <h3>Aplikasi To-Do List</h3>
-              <p>Pencatat tugas harian dengan JavaScript.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
+
+          <article class="project-card" data-category="web" data-reveal style="--delay: 60ms;">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="380" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="48" y="48" width="504" height="284" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                <rect x="80" y="88" width="220" height="18" fill="currentColor" fill-opacity="0.8"/>
+                <line x1="80" y1="136" x2="520" y2="136" stroke="currentColor" stroke-opacity="0.2"/>
+                <rect x="80" y="158" width="16" height="16" stroke="var(--accent)" stroke-width="2"/>
+                <rect x="114" y="160" width="260" height="12" fill="currentColor" fill-opacity="0.5"/>
+                <line x1="80" y1="196" x2="520" y2="196" stroke="currentColor" stroke-opacity="0.2"/>
+                <rect x="80" y="218" width="16" height="16" fill="var(--accent)"/>
+                <rect x="114" y="220" width="200" height="12" fill="currentColor" fill-opacity="0.25"/>
+                <line x1="80" y1="256" x2="520" y2="256" stroke="currentColor" stroke-opacity="0.2"/>
+                <rect x="80" y="278" width="16" height="16" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+                <rect x="114" y="280" width="290" height="12" fill="currentColor" fill-opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>2026</span>
+                <span>Web App</span>
+              </div>
+              <h3>Taskboard — Manajemen Tugas Harian</h3>
+              <p>Aplikasi pencatat tugas ringan di browser dengan filter status, penyimpanan LocalStorage, dan dukungan navigasi keyboard.</p>
+              <ul class="tech-list">
+                <li>JavaScript</li>
+                <li>LocalStorage</li>
+                <li>CSS</li>
+              </ul>
+              <a href="#" class="project-link">
+                <span>Lihat Proyek</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
             </div>
           </article>
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek3/600/400" alt="Tampilan proyek 3">
-            <div class="card-body">
-              <h3>Desain Ulang Website Sekolah</h3>
-              <p>Redesain tampilan agar mudah dibuka di HP.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
+
+          <article class="project-card" data-category="ui" data-reveal style="--delay: 120ms;">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="380" fill="currentColor" fill-opacity="0.04"/>
+                <rect x="48" y="48" width="236" height="284" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                <rect x="316" y="48" width="236" height="132" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                <rect x="316" y="200" width="236" height="132" stroke="var(--accent)" stroke-width="1.5"/>
+                <rect x="72" y="80" width="140" height="20" fill="currentColor" fill-opacity="0.8"/>
+                <rect x="72" y="114" width="180" height="10" fill="currentColor" fill-opacity="0.3"/>
+                <rect x="72" y="134" width="160" height="10" fill="currentColor" fill-opacity="0.3"/>
+                <circle cx="356" cy="96" r="18" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+                <rect x="340" y="232" width="120" height="16" fill="var(--accent)"/>
+                <rect x="340" y="262" width="170" height="10" fill="currentColor" fill-opacity="0.35"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>2025</span>
+                <span>UI/UX Redesign</span>
+              </div>
+              <h3>Redesain Portal Akademik Sekolah</h3>
+              <p>Penataan ulang arsitektur informasi dan tampilan mobile-first agar jadwal, pengumuman, dan dokumen akademik lebih mudah dipindai.</p>
+              <ul class="tech-list">
+                <li>UI Architecture</li>
+                <li>CSS Grid</li>
+                <li>Aksesibilitas</li>
+              </ul>
+              <a href="#" class="project-link">
+                <span>Lihat Proyek</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ui" data-reveal style="--delay: 180ms;">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="380" fill="currentColor" fill-opacity="0.04"/>
+                <line x1="150" y1="36" x2="150" y2="344" stroke="currentColor" stroke-opacity="0.15"/>
+                <line x1="300" y1="36" x2="300" y2="344" stroke="currentColor" stroke-opacity="0.15"/>
+                <line x1="450" y1="36" x2="450" y2="344" stroke="currentColor" stroke-opacity="0.15"/>
+                <line x1="48" y1="120" x2="552" y2="120" stroke="currentColor" stroke-opacity="0.2"/>
+                <line x1="48" y1="260" x2="552" y2="260" stroke="currentColor" stroke-opacity="0.2"/>
+                <rect x="64" y="148" width="220" height="44" fill="currentColor" fill-opacity="0.85"/>
+                <rect x="316" y="148" width="84" height="84" fill="var(--accent)"/>
+                <rect x="64" y="210" width="180" height="12" fill="currentColor" fill-opacity="0.35"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>2025</span>
+                <span>Design System</span>
+              </div>
+              <h3>Sistem Tipografi &amp; Grid Editorial</h3>
+              <p>Dokumentasi token desain, skala tipografi fluid, dan komponen dasar kontras tinggi untuk kebutuhan situs statis maupun publikasi digital.</p>
+              <ul class="tech-list">
+                <li>Design Tokens</li>
+                <li>CSS Variables</li>
+                <li>Tipografi</li>
+              </ul>
+              <a href="#" class="project-link">
+                <span>Lihat Proyek</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"/>
+                </svg>
+              </a>
             </div>
           </article>
         </div>
+
+        <p class="projects-empty" id="projectsEmpty" hidden>Belum ada proyek untuk kategori ini.</p>
       </div>
     </section>
 
-    <!-- ===== KONTAK ===== -->
-    <section id="kontak">
+    <section class="section" id="pengalaman">
       <div class="container">
-        <h2>Kontak</h2>
-        <p>Tertarik bekerja sama? Hubungi saya:</p>
-        <ul class="contact-list">
-          <!-- mailto: membuka aplikasi email -->
-          <li><a href="mailto:email@contoh.com">email@contoh.com</a></li>
-          <li><a href="https://github.com/username">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/username">LinkedIn</a></li>
+        <div class="section-head" data-reveal>
+          <h2>Pengalaman &amp; Pendidikan</h2>
+        </div>
+
+        <ol class="timeline-list">
+          <li class="timeline-row" data-reveal>
+            <span class="timeline-period">2025 — Sekarang</span>
+            <div class="timeline-main">
+              <h3>Front-End Developer</h3>
+              <p class="timeline-org">Freelance</p>
+            </div>
+            <p class="timeline-note">Mengembangkan landing page bisnis dan antarmuka web statis dengan fokus pada kecepatan akses dan kerapian struktur kode.</p>
+          </li>
+
+          <li class="timeline-row" data-reveal style="--delay: 60ms;">
+            <span class="timeline-period">2024 — 2025</span>
+            <div class="timeline-main">
+              <h3>Peserta Workshop Web Development</h3>
+              <p class="timeline-org">Program Kunjungan Industri</p>
+            </div>
+            <p class="timeline-note">Mempraktikkan HTML semantik, sistem layout CSS modern, manipulasi DOM JavaScript, hingga publikasi ke GitHub Pages.</p>
+          </li>
+
+          <li class="timeline-row" data-reveal style="--delay: 120ms;">
+            <span class="timeline-period">2023 — Sekarang</span>
+            <div class="timeline-main">
+              <h3>Rekayasa Perangkat Lunak</h3>
+              <p class="timeline-org">SMK / Universitas Informatika</p>
+            </div>
+            <p class="timeline-note">Mendalami pengembangan web front-end, perancangan antarmuka pengguna, serta pengelolaan versi proyek dengan Git.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-lead" data-reveal>
+          <h2>Kontak</h2>
+          <p class="contact-headline">Punya proyek atau ide yang ingin dikerjakan bersama?</p>
+          <div class="contact-actions">
+            <button id="copyEmailBtn" class="btn btn-primary" type="button" data-email="halo@rakapratama.id">
+              <span id="copyEmailText">Salin Email</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+            <a href="mailto:halo@rakapratama.id" class="btn btn-outline">Kirim Email</a>
+          </div>
+          <p class="contact-status" id="copyStatus" aria-live="polite"></p>
+        </div>
+
+        <ul class="social-list" data-reveal style="--delay: 80ms;">
+          <li>
+            <a href="mailto:halo@rakapratama.id" class="social-row">
+              <span class="social-label">Email</span>
+              <span class="social-value">halo@rakapratama.id</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/rakapratama" target="_blank" rel="noopener noreferrer" class="social-row">
+              <span class="social-label">GitHub</span>
+              <span class="social-value">github.com/rakapratama</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/rakapratama" target="_blank" rel="noopener noreferrer" class="social-row">
+              <span class="social-label">LinkedIn</span>
+              <span class="social-value">linkedin.com/in/rakapratama</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER: tahun diisi otomatis oleh JavaScript ===== -->
-  <footer>
-    <p>&copy; <span id="tahun"></span> Nama Kamu. Dibuat dengan HTML, CSS &amp; JS.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="tahun"></span> Raka Pratama.</p>
+      <a href="#beranda" class="back-top">Kembali ke atas ↑</a>
+    </div>
   </footer>
 
-  <!-- JavaScript diletakkan paling bawah agar HTML sudah dimuat duluan -->
   <script src="script.js"></script>
 </body>
 </html>
