@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     HASIL AKHIR — Portofolio siap deploy
+     File HTML = KERANGKA website (isi dan strukturnya).
+     ============================================================ -->
+<html lang="id">
+<head>
+  <!-- Agar huruf Indonesia & emoji tampil benar -->
+  <meta charset="UTF-8">
+  <!-- WAJIB untuk website responsif: lebar halaman = lebar layar HP -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Teks yang muncul di tab browser -->
+  <title>Nama Kamu | Portofolio</title>
+  <!-- [SESI 2] Font Poppins dari Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Menghubungkan file CSS (gaya tampilan) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR: logo, menu, tombol tema & menu HP ===== -->
+  <header class="navbar">
+    <a href="#" class="logo">NamaKamu</a>
+    <nav>
+      <!-- href="#tentang" = lompat ke elemen yang punya id="tentang" -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <!-- Tombol ini baru berfungsi di Sesi 4 (JavaScript) -->
+      <button id="themeToggle" class="icon-btn" aria-label="Ganti tema">🌙</button>
+      <button id="menuToggle" class="icon-btn menu-btn" aria-label="Buka menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: kesan pertama pengunjung ===== -->
+    <section class="hero" id="beranda">
+      <div class="container hero-content">
+        <!-- alt = teks pengganti untuk pembaca layar / jika gambar gagal -->
+        <img src="images/foto.jpg" alt="Foto Nama Kamu" class="hero-foto">
+        <div>
+          <p class="hero-sapa">Halo, saya</p>
+          <!-- h1 hanya dipakai SEKALI per halaman: judul utama -->
+          <h1>Nama Kamu</h1>
+          <p class="hero-peran">Web Developer Pemula</p>
+          <a href="#proyek" class="btn">Lihat Proyek Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TENTANG SAYA + KEAHLIAN ===== -->
+    <section id="tentang">
+      <div class="container">
+        <h2>Tentang Saya</h2>
+        <p>Saya mahasiswa/pekerja yang sedang belajar membuat website. Saya senang membuat tampilan yang rapi dan mudah dipakai.</p>
+        <h3>Keahlian</h3>
+        <ul class="skills">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Git &amp; GitHub</li>
+          <li>Desain UI</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PROYEK: satu <article> = satu kartu ===== -->
+    <section id="proyek">
+      <div class="container">
+        <h2>Proyek</h2>
+        <div class="project-grid">
+          <article class="card">
+            <img src="https://picsum.photos/seed/proyek1/600/400" alt="Tampilan proyek 1">
+            <div class="card-body">
+              <h3>Website Toko Kue</h3>
+              <p>Landing page untuk UMKM kue rumahan.</p>
+              <a href="#" class="card-link">Lihat Proyek →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://picsum.photos/seed/proyek2/600/400" alt="Tampilan proyek 2">
+            <div class="card-body">
+              <h3>Aplikasi To-Do List</h3>
+              <p>Pencatat tugas harian dengan JavaScript.</p>
+              <a href="#" class="card-link">Lihat Proyek →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://picsum.photos/seed/proyek3/600/400" alt="Tampilan proyek 3">
+            <div class="card-body">
+              <h3>Desain Ulang Website Sekolah</h3>
+              <p>Redesain tampilan agar mudah dibuka di HP.</p>
+              <a href="#" class="card-link">Lihat Proyek →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section id="kontak">
+      <div class="container">
+        <h2>Kontak</h2>
+        <p>Tertarik bekerja sama? Hubungi saya:</p>
+        <ul class="contact-list">
+          <!-- mailto: membuka aplikasi email -->
+          <li><a href="mailto:email@contoh.com">email@contoh.com</a></li>
+          <li><a href="https://github.com/username">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/username">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: tahun diisi otomatis oleh JavaScript ===== -->
+  <footer>
+    <p>&copy; <span id="tahun"></span> Nama Kamu. Dibuat dengan HTML, CSS &amp; JS.</p>
+  </footer>
+
+  <!-- JavaScript diletakkan paling bawah agar HTML sudah dimuat duluan -->
+  <script src="script.js"></script>
+</body>
+</html>
